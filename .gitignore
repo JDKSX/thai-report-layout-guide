@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+*.tmp
+*~
+PLAN.md
