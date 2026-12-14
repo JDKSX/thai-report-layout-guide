@@ -253,3 +253,7 @@ body[data-page="home"] .find{display:none}
 @media (max-width:40rem){.tstep{padding:.75rem;gap:.6rem}.tnum{width:2.1rem;height:2.1rem;font-size:1.1rem}.cmd{font-size:1.05rem}}
 @media print{.tprog,.tsearch,.chips{display:none}.tstep{break-inside:avoid;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.tprog u{transition:none}.tcard:hover{transform:none}}
+
+body[data-os="mac"] .vwin{display:none}
+body[data-os="win"] .vmac{display:none}
+.same{display:inline-block;font-size:.78rem;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:0 .6rem;margin:0 0 .3rem}
