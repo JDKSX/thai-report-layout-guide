@@ -6,7 +6,7 @@
   --try-bg:#e8f3f3; --focus:#0b57d0; --code-bg:#efe9da;
   --font:"Sarabun","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --r:10px; --w:46rem;
+  --r:10px; --w:58rem;
 }
 :root[data-theme="dark"]{
   --bg:#12181d; --bg2:#1a232a; --card:#1c262d; --text:#e8e4da; --muted:#b4bcc2;
@@ -51,7 +51,7 @@ mark.hit{background:#ffd54a;color:#1d2733;border-radius:2px}
 mark.hit.cur{outline:2px solid var(--accent)}
 
 /* โครงหน้า */
-.layout{display:grid;grid-template-columns:16.5rem minmax(0,1fr);max-width:78rem;margin:0 auto}
+.layout{display:grid;grid-template-columns:16.5rem minmax(0,1fr);max-width:90rem;margin:0 auto}
 .side{position:sticky;top:3.6rem;align-self:start;max-height:calc(100vh - 3.8rem);overflow:auto;padding:1.2rem 1rem 2rem;border-right:1px solid var(--line);font-size:.95rem}
 .side h2{font-size:.8rem;letter-spacing:.04em;color:var(--muted);margin:.2rem 0 .6rem;font-weight:600}
 .side ol{list-style:none;margin:0;padding:0}
@@ -59,7 +59,12 @@ mark.hit.cur{outline:2px solid var(--accent)}
 .side li a:hover{background:var(--bg2)}
 .side li a[aria-current="page"]{background:var(--ink);color:var(--bg);font-weight:600}
 .side .n{min-width:1.6rem;font-variant-numeric:tabular-nums;opacity:.8}
-main{padding:1.5rem 1.25rem 4rem;max-width:var(--w);width:100%;min-width:0;overflow-wrap:break-word}
+main{padding:1.5rem 1.25rem 4rem;width:100%;min-width:0;overflow-wrap:break-word}
+@media (min-width:1100px){.layout main{padding:1.5rem 2.5rem 4rem}}
+body>main{padding:0 0 4rem}
+/* ข้อความยาวคุมความกว้างให้อ่านสบาย (~75 ตัวอักษร) ส่วนตาราง ภาพ แผนภาพ ใช้เต็มคอลัมน์ */
+main p,main ul,main ol.steps,main .goal,main .callout,main .pitfall,main .try,main .gdocs,main .refs,main details.answers,main .jump{max-width:var(--w)}
+main .cp{max-width:var(--w)}
 .menu-btn{display:none}
 @media (max-width:860px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -161,10 +166,10 @@ th{background:var(--bg2)}
 .foot{border-top:1px solid var(--line);padding:1.5rem 1rem;text-align:center;font-size:.88rem;color:var(--muted)}
 
 /* หน้าแรก */
-.hero{padding:2rem 1.25rem 1rem;max-width:78rem;margin:0 auto}
+.hero{padding:2rem 1.25rem 1rem;max-width:80rem;margin:0 auto}
 .hero h1{font-size:2.5rem}
-.hero .lead{max-width:44rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.hero .lead{max-width:52rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.8rem;margin:1rem 0}
 .card{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem}
 .card:hover{border-color:var(--ink);transform:translateY(-1px)}
 .card b{display:block;color:var(--ink-d)}
@@ -172,7 +177,7 @@ th{background:var(--bg2)}
 .card .n{color:var(--accent);font-weight:700;font-size:.85rem}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}
 .paths>div{border:1px solid var(--line);border-radius:var(--r);padding:.2rem 1rem .8rem;background:var(--card)}
-.wide{max-width:78rem;margin:0 auto;padding:0 1.25rem}
+.wide{max-width:80rem;margin:0 auto;padding:0 1.25rem}
 
 @media print{
   :root{--bg:#fff;--card:#fff;--text:#000;--muted:#333;--ink:#0a4447;--ink-d:#0a4447;--accent:#7a3500;--line:#999;--bg2:#eee;--warn-bg:#fff;--err-bg:#fff;--try-bg:#fff;--code-bg:#eee}
@@ -194,3 +199,4 @@ details.answers{border:1.5px solid var(--ink);border-radius:var(--r);background:
 details.answers summary{cursor:pointer;min-height:2.2rem}
 @media print{details.answers>*{display:block}.jump{display:none}}
 @media (max-width:600px){.tw table{min-width:32rem}}
+main img[src$=".svg"]{width:100%;max-width:60rem;height:auto}
