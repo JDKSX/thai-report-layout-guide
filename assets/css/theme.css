@@ -193,3 +193,4 @@ th{background:var(--bg2)}
 details.answers{border:1.5px solid var(--ink);border-radius:var(--r);background:var(--card);padding:.4rem .9rem;margin:1rem 0}
 details.answers summary{cursor:pointer;min-height:2.2rem}
 @media print{details.answers>*{display:block}.jump{display:none}}
+@media (max-width:600px){.tw table{min-width:32rem}}
