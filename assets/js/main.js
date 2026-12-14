@@ -120,3 +120,54 @@
     });
   }
 })();
+
+/* ห่อ 5: หน้าแรก (ค้นหา/กรองงาน) และหน้างาน (แถบขั้น x/y) */
+(function () {
+  'use strict';
+  var hdr = document.querySelector('header.top');
+  function setHH() { if (hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px'); }
+  setHH(); window.addEventListener('resize', setHH);
+
+  var q = document.getElementById('task-q');
+  if (q) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.tcard'));
+    var chips = document.getElementById('chips'), out = document.getElementById('task-n'), none = document.getElementById('task-none');
+    var kind = 'all';
+    var apply = function () {
+      var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      cards.forEach(function (c) {
+        var t = c.getAttribute('data-q'), ok = (kind === 'all' || c.getAttribute('data-k') === kind) && words.every(function (w) { return t.indexOf(w) > -1; });
+        c.hidden = !ok; if (ok) n++;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.tcat'), function (s) { s.hidden = !s.querySelector('.tcard:not([hidden])'); });
+      out.textContent = (words.length || kind !== 'all') ? 'พบ ' + n + ' งาน' : '';
+      none.hidden = n > 0;
+    };
+    q.addEventListener('input', apply);
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; kind = b.getAttribute('data-k');
+      Array.prototype.forEach.call(chips.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  }
+
+  var prog = document.getElementById('tprog');
+  if (prog) {
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.tstep')), total = steps.length;
+    var cur = document.getElementById('tcur'), bar = document.getElementById('tbar');
+    var show = function (n) {
+      cur.textContent = n; bar.style.width = Math.round(n / total * 100) + '%';
+      steps.forEach(function (s, i) { s.classList.toggle('now', i + 1 === n); });
+    };
+    show(1);
+    if ('IntersectionObserver' in window) {
+      var vis = {};
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { vis[e.target.getAttribute('data-n')] = e.isIntersecting; });
+        var first = 0; for (var i = 1; i <= total; i++) { if (vis[i]) { first = i; break; } }
+        if (first) show(first);
+      }, { rootMargin: '-25% 0px -55% 0px', threshold: 0 });
+      steps.forEach(function (s) { io.observe(s); });
+    }
+  }
+})();
